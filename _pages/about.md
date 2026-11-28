@@ -18,6 +18,7 @@ My research focuses on developing and applying econometric and statistical metho
 * Machine Learning in Finance
 
 You can find my CV [here](https://trenma.github.io/papers/CV.pdf)
+
 ---
 
 **Contact**
