@@ -17,7 +17,7 @@ My research focuses on developing and applying econometric and statistical metho
 * Empirical Asset Pricing
 * Machine Learning in Finance
 
-You can find my CV <a href="/papers/CV.pdf" class="btn--research" style="font-size: inherit;">here</a>.
+You can find my CV [here](https://trenma.github.io/papers/CV.pdf)
 ---
 
 **Contact**
