@@ -22,7 +22,7 @@ I work in financial economics, particularly on investment performance evaluation
 * Empirical Asset Pricing
 * Machine Learning in Finance
 
-[View my latest CV](href="/cv/"){: .btn--research} 
+[View my latest CV](/cv/){: .btn--research} 
 
 **Contact**
 
