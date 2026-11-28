@@ -14,7 +14,7 @@ I am Tren Ma, an Assistant Professor of Finance at the University of Nottingham.
 </p>
 
 <p style="text-align: justify;">
-I work in financial economics, particularly on investment performance evaluation and financial market predictability.
+I work in financial economics, particularly on investment performance evaluation and financial market predictability. My work combines methodological innovation with empirical applications in finance.
 </p>
 
 **Research Interests**
