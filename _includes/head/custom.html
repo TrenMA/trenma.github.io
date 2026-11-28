@@ -240,6 +240,18 @@ html:not([data-theme="dark"]) .page__footer {
     font-size: 15px;
   }
 }  
+
+/* Subtle underline for the active navigation tab */
+.masthead__menu a.active {
+  text-decoration: none;
+  border-bottom: 3px solid rgba(73, 78, 82, 0.30);
+  padding-bottom: 6px;
+}
+
+/* Active navigation tab in dark mode */
+html[data-theme="dark"] .masthead__menu a.active {
+  border-bottom-color: rgba(255, 255, 255, 0.30);
+}
 </style>
 
 <script>
