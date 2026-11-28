@@ -384,6 +384,22 @@ html:not([data-theme="dark"]) .masthead {
   hyphens: none;
 }
 }
+
+/* Sticky mobile profile */
+@media screen and (max-width: 767px) {
+  .sidebar {
+    position: sticky !important;
+    top: 64px;
+    z-index: 999;
+    background-color: #ffffff;
+    padding: 12px 0;
+    margin-bottom: 12px;
+  }
+
+  html[data-theme="dark"] .sidebar {
+    background-color: #181a1b;
+  }
+}
 </style>
 
 <script>
