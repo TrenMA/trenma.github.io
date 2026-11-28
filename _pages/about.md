@@ -24,6 +24,11 @@ I work in financial economics, particularly on investment performance evaluation
 
 [SSRN](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=4462262){: .btn--research} [Google Scholar](https://scholar.google.sk/citations?user=RfDck60AAAAJ&hl=en){: .btn--research} [ORCID](https://orcid.org/0009-0000-6569-3483){: .btn--research} 
 
+**Recent and Upcoming Events**
+
+* European Winter Meeting of the Econometric Society, Warsaw, Poland (December 2026)
+* Invited Research Seminar, Durham University (October 2026)
+
 **Contact**
 
 * Office: C40, South Building, Jubilee Campus, Wollaton Rd, Lenton, Nottingham, NG8 1BB
