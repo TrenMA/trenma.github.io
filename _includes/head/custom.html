@@ -135,9 +135,7 @@
     function updateIcon() {
       var dark = document.documentElement.getAttribute("data-theme") === "dark";
 
-      toggle.innerHTML = dark
-        ? '<i class="fa fa-sun-o" aria-hidden="true"></i>'
-        : '<i class="fa fa-moon-o" aria-hidden="true"></i>';
+      toggle.innerHTML = dark ? "&#9728;" : "&#9790;";
 
       toggle.setAttribute(
         "aria-label",
