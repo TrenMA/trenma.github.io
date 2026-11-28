@@ -15,8 +15,6 @@ author_profile: true
 
 * Financial Markets and Investment (BSc)
 
----
-
 **University of Glasgow** (Graduate Teaching Assistant)
 
 * Mathematical Methods (MRes)
