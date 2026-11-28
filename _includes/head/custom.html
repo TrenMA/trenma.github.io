@@ -135,6 +135,16 @@ html:not([data-theme="dark"]) .greedy-nav {
 html:not([data-theme="dark"]) .greedy-nav a {
   color: #494e52;
 }
+
+/* Keep navigation bar visible when scrolling */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
 </style>
 
 <script>
