@@ -7,6 +7,8 @@ redirect_from:
   - /about.html
 ---
 
+**Welcome!**
+
 I am Tren Ma, an Assistant Professor of Finance at the University of Nottingham. I hold a PhD in Economics from the University of Glasgow.
 
 I work in financial economics, particular on investment performance evaluation and financial market predictability.
