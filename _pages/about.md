@@ -26,8 +26,8 @@ I work in financial economics, particularly on investment performance evaluation
 
 **Recent and Upcoming Events**
 
-* European Winter Meeting of the Econometric Society, Warsaw, Poland (December 2026)
-* Invited Research Seminar, Durham University (October 2026)
+* Presentation at the European Winter Meeting of the Econometric Society, Warsaw, Poland (December 2026)
+* Invited Research Seminar at Durham University, UK (October 2026)
 
 **Contact**
 
