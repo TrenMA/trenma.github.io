@@ -22,7 +22,7 @@ I work in financial economics, particularly on investment performance evaluation
 * Empirical Asset Pricing
 * Machine Learning in Finance
 
-[SSRN](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=4462262){: .btn--research} [Google Scholar](https://scholar.google.sk/citations?user=RfDck60AAAAJ&hl=en){: .btn--research} [ORCID](https://orcid.org/0009-0000-6569-3483){: .btn--research} 
+[SSRN](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=4462262){: .btn--research} [Google Scholar](https://scholar.google.sk/citations?user=RfDck60AAAAJ&hl=en){: .btn--research} [ORCID](https://orcid.org/0009-0000-6569-3483){: .btn--research} [University webpage](https://www.nottingham.ac.uk/business/people/liztm.phtml){: .btn--research}
 
 **Recent and Upcoming Events**
 
@@ -33,4 +33,3 @@ I work in financial economics, particularly on investment performance evaluation
 
 * Office: C40, South Building, Jubilee Campus, Wollaton Rd, Lenton, Nottingham, NG8 1BB
 * Email: Tren.Ma@nottingham.ac.uk
-* [University webpage](https://www.nottingham.ac.uk/business/people/liztm.phtml){: .btn--research}
