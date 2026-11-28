@@ -385,8 +385,21 @@ html:not([data-theme="dark"]) .masthead {
 }
 }
 
-/* Sticky mobile profile */
+/* Compact navigation and sticky mobile profile */
 @media screen and (max-width: 767px) {
+
+  .masthead {
+    height: 50px !important;
+    box-sizing: border-box;
+  }
+
+  .masthead__inner-wrap {
+    height: 100%;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    display: flex;
+    align-items: center;
+  }
 
   #main {
     margin-top: 0 !important;
@@ -395,12 +408,23 @@ html:not([data-theme="dark"]) .masthead {
 
   .sidebar {
     position: sticky !important;
-    top: 60px;
+    top: 50px;
     z-index: 999;
     background-color: #ffffff;
     padding: 12px 0;
     margin-top: 0 !important;
     margin-bottom: 12px;
+  }
+
+  .author__avatar {
+    width: 50px !important;
+  }
+
+  .author__avatar img {
+    width: 50px !important;
+    max-width: 50px !important;
+    height: 50px !important;
+    object-fit: cover;
   }
 
   html[data-theme="dark"] .sidebar {
