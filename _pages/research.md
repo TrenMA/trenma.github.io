@@ -6,6 +6,7 @@ author_profile: true
 ---
 
 ## Publications
+
 ---
 
 **Mutual Funds’ Conditional Performance Free of Data Snooping Bias** [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3737456){: .btn--research} [JFQA](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/mutual-funds-conditional-performance-free-of-data-snooping-bias/2B3C1D03EF5A90FC2E021D7EB544569A){: .btn--research}
@@ -14,9 +15,11 @@ author_profile: true
 
 (with Po-Hsuan Hsu, Ioannis Kyriakou, Georgios Sermpinis)
 
----
+
 
 ## Working Papers
+
+---
 
 **A Multivariate Covariate-Enhanced False Discovery Rate Method: Evidence from Technical Trading in Currency Markets** [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4716505){: .btn--research} [PDF](https://trenma.github.io/papers/mfFDR-FX.pdf){: .btn--research} 
 
