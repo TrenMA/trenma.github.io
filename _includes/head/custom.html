@@ -160,7 +160,16 @@ html:not([data-theme="dark"]) .greedy-nav a {
     overflow-y: auto;
   }
 }
-
+/* Prevent navigation from overlapping the theme icon */
+#theme-toggle {
+  position: relative;
+  z-index: 1001;
+  flex-shrink: 0;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 </style>
 
 <script>
