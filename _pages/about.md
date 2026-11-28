@@ -30,5 +30,5 @@ You can find my CV [here](https://trenma.github.io/papers/CV.pdf){: .btn--resear
 **Contact**
 
 * Office: C40, South Building, Jubilee Campus, Wollaton Rd, Lenton, Nottingham, NG8 1BB
-* Email me: Please click [here](mailto:Tren.Ma@nottingham.ac.uk)
+* Email: Tren.Ma@nottingham.ac.uk
 * Official webpage: [Nottingham University Business School](https://www.nottingham.ac.uk/business/people/liztm.phtml)
