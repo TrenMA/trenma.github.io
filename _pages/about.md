@@ -24,8 +24,6 @@ I work in financial economics, particularly on investment performance evaluation
 
 You can find my CV [here](https://trenma.github.io/papers/CV.pdf){: .btn--research} 
 
----
-
 **Contact**
 
 * Office: C40, South Building, Jubilee Campus, Wollaton Rd, Lenton, Nottingham, NG8 1BB
