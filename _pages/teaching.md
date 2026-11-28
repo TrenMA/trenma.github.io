@@ -5,8 +5,6 @@ permalink: /teaching/
 author_profile: true
 ---
 
----
-
 **University of Nottingham**
 
 * Topics in Advanced Econometrics II (PhD)
