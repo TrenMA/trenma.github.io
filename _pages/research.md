@@ -39,15 +39,19 @@ author_profile: true
 
 (with Fearghal Kearney, Hadi Movaghari, Georgios Sermpinis)
 
----
+
 ## Work in Progress
+
+---
 
 **Reading the Market: Large Language Models, Financial Media, and Currency Risk Premia**
 
 (with Ilias Filippou, Mark P. Taylor)
 
----
+
 ## Selected Conference Presentations
+
+---
 
 * European Winter Meeting of the Econometric Society (Scheduled, 2026)
 
