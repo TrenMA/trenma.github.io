@@ -7,16 +7,17 @@ redirect_from:
   - /about.html
 ---
 
-I am Tren Ma, an Assistant Professor of Finance at the University of Nottingham.
+I am Tren Ma, an Assistant Professor of Finance at the University of Nottingham. I hold a PhD in Economics from the University of Glasgow.
 
-My research focuses on financial economics, with particular interests in:
+My research focuses on developing and applying econometric and statistical methods to financial economics, particularly investment performance evaluation and financial market predictability. My research has been published in the *Journal of Financial and Quantitative Analysis*.
+
+**Research Interests**
 
 * Financial Econometrics
-* Machine Learning in Finance
 * Empirical Asset Pricing
-* International Finance
-* Mutual Funds and Hedge Funds
+* Machine Learning in Finance
 
+[Curriculum Vitae](https://trenma.github.io/papers/CV.pdf){: .btn--research}
 ---
 
 **Contact**
