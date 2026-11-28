@@ -272,8 +272,16 @@ html {
 
 /* Compact footer */
 .page__footer {
-  padding-top: 8px !important;
-  padding-bottom: 8px !important;
+  min-height: 62px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.page__footer footer {
+  width: 100%;
 }
 
 .page__footer footer {
