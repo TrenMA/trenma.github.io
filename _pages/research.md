@@ -31,7 +31,7 @@ author_profile: true
 
 **Measuring Data Breach Severity with Large Language Models: Evidence from Market Reactions** [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5068625){: .btn--research} [PDF](https://trenma.github.io/papers/Data-Breaaches-and-ChatGPT.pdf){: .btn--research} 
 
-*Revise and Resubmit European Financial Management*
+*Revise and Resubmit at European Financial Management*
 
 (with Fearghal Kearney, Hadi Movaghari, Georgios Sermpinis)
 
