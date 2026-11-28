@@ -241,16 +241,24 @@ html:not([data-theme="dark"]) .page__footer {
   }
 }  
 
-/* Subtle underline for the active navigation tab */
+/* Active navigation button */
 .masthead__menu a.active {
-  text-decoration: none;
-  border-bottom: 3px solid rgba(73, 78, 82, 0.30);
-  padding-bottom: 6px;
+  text-decoration: none !important;
+  border-bottom: none !important;
+  background-color: rgba(70, 130, 180, 0.15);
+  border-radius: 5px;
+  padding: 6px 10px;
 }
 
-/* Active navigation tab in dark mode */
+/* Remove the original underline */
+.masthead__menu a.active::before,
+.masthead__menu a.active::after {
+  display: none !important;
+}
+
+/* Active navigation button in dark mode */
 html[data-theme="dark"] .masthead__menu a.active {
-  border-bottom-color: rgba(255, 255, 255, 0.30);
+  background-color: rgba(255, 255, 255, 0.12);
 }
 </style>
 
