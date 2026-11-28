@@ -22,7 +22,7 @@ I work in financial economics, particularly on investment performance evaluation
 * Empirical Asset Pricing
 * Machine Learning in Finance
 
-You can find my CV [here](https://trenma.github.io/papers/CV.pdf){: .btn--research} 
+[View my latest CV](href="/cv/"){: .btn--research} 
 
 **Contact**
 
