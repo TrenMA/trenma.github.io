@@ -161,12 +161,15 @@ html:not([data-theme="dark"]) .greedy-nav a {
   }
 }
 /* Prevent navigation from overlapping the theme icon */
+/* Align the theme icon with navigation links */
 #theme-toggle {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
   z-index: 1001;
-  flex-shrink: 0;
-  min-width: 24px;
-  display: inline-flex;
+  width: 32px;
+  display: flex;
   align-items: center;
   justify-content: center;
 }
