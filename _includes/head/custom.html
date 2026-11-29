@@ -449,6 +449,26 @@ html[data-theme="dark"] .page__footer {
   background-color: #181a1b !important;
   border-top: 1px solid #333333 !important;
 }
+
+/* Match mobile Safari background to footer */
+@media screen and (max-width: 767px) {
+
+  html:not([data-theme="dark"]) {
+    background-color: #e6f0fa !important;
+  }
+
+  html[data-theme="dark"] {
+    background-color: #181a1b !important;
+  }
+
+  html:not([data-theme="dark"]) body {
+    background-color: #ffffff;
+  }
+
+  html[data-theme="dark"] body {
+    background-color: #181a1b;
+  }
+}
 </style>
 
 <script>
