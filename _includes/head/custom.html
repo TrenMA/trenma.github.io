@@ -643,9 +643,23 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       var newPage = document.importNode(nextPage, true);
-
+      
       currentPage.replaceWith(newPage);
 
+      // Execute scripts embedded in the newly loaded page
+      newPage.querySelectorAll('script').forEach(function (oldScript) {
+      
+        var newScript = document.createElement('script');
+      
+        Array.from(oldScript.attributes).forEach(function (attr) {
+          newScript.setAttribute(attr.name, attr.value);
+        });
+      
+        newScript.textContent = oldScript.textContent;
+      
+        oldScript.replaceWith(newScript);
+      
+      });
       document.title = doc.title;
 
       if (pushHistory) {
