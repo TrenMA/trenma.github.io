@@ -488,8 +488,6 @@ html[data-theme="dark"] .page__footer {
 
 }
 
-
-/* Mobile: preserve native bounce; hide sticky bars in sequence. */
 /* Mobile: progressive movement during overscroll */
 @media screen and (max-width: 767px) {
 
@@ -499,13 +497,13 @@ html[data-theme="dark"] .page__footer {
 
   .sidebar {
   transform: translate3d(0, var(--profile-shift, 0px), 0);
-  transition: none !important;
+  transition: transform 0.03s linear !important;
   will-change: transform;
   }
   
   .masthead {
     transform: translate3d(0, var(--header-shift, 0px), 0);
-    transition: none !important;
+    transition: transform 0.03s linear !important;
     will-change: transform;
   }
 
