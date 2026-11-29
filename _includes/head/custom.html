@@ -469,14 +469,16 @@ html[data-theme="dark"] .page__footer {
     background-color: #181a1b;
   }
 }
-/* Match Safari's bottom background to the footer in light mode */
+
+/* Match Safari's bottom background to the footer */
 @media screen and (max-width: 767px) {
 
-  html:not([data-theme="dark"]) {
+  html:not([data-theme="dark"]),
+  html:not([data-theme="dark"]) body {
     background-color: #e6f0fa !important;
   }
 
-  html:not([data-theme="dark"]) body {
+  html:not([data-theme="dark"]) #main {
     background-color: #ffffff !important;
   }
 
@@ -485,6 +487,7 @@ html[data-theme="dark"] .page__footer {
   }
 
 }
+
 </style>
 
 <script>
