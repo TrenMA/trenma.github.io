@@ -490,22 +490,23 @@ html[data-theme="dark"] .page__footer {
 
 
 /* Mobile: preserve native bounce; hide sticky bars in sequence. */
-@media screen and (max-width: 767px) {
-  html { overscroll-behavior-y: auto; }
-  html.hide-mobile-profile .sidebar,
-  html.hide-mobile-header .masthead {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    transition: none !important;
-    pointer-events: none !important;
-  }
+/* Mobile: progressive movement during overscroll */
+  @media screen and (max-width: 767px) {
   
-  html.hide-mobile-profile .sidebar *,
-  html.hide-mobile-header .masthead * {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    transition: none !important;
-  }
+    html {
+      overscroll-behavior-y: auto;
+    }
+  
+    .sidebar {
+      transform: translateY(var(--profile-shift, 0px));
+      transition: none !important;
+    }
+  
+    .masthead {
+      transform: translateY(var(--header-shift, 0px));
+      transition: none !important;
+    }
+  
 }
 
 </style>
@@ -564,8 +565,26 @@ html[data-theme="dark"] .page__footer {
     frame = 0;
     var maxScroll = Math.max(0, root.scrollHeight - root.clientHeight);
     var excess = mobile.matches ? Math.max(0, window.scrollY - maxScroll) : 0;
-    root.classList.toggle('hide-mobile-profile', excess > 2);
-    root.classList.toggle('hide-mobile-header', excess > 45);
+    var profile = document.querySelector('.sidebar');
+    var header = document.querySelector('.masthead');
+    
+    var profileHeight = profile ? profile.offsetHeight : 0;
+    var headerHeight = header ? header.offsetHeight : 0;
+    
+    var profileShift = Math.min(excess, profileHeight);
+    
+    var headerShift = Math.min(
+      Math.max(0, excess - profileHeight),
+      headerHeight
+    );
+    
+    root.style.setProperty(
+      '--profile-shift', -profileShift + 'px'
+    );
+    
+    root.style.setProperty(
+      '--header-shift', -headerShift + 'px'
+    );
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(update);
