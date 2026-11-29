@@ -615,6 +615,7 @@ html[data-theme="dark"] .page__footer {
 document.addEventListener('DOMContentLoaded', function () {
 
   var navigating = false;
+  var selector = '#main > .page, #main > .archive';
 
   async function loadPage(url, pushHistory) {
 
@@ -634,15 +635,16 @@ document.addEventListener('DOMContentLoaded', function () {
         html, 'text/html'
       );
 
-      var currentPage = document.querySelector('.page');
-      var nextPage = doc.querySelector('.page');
+      var currentPage = document.querySelector(selector);
+      var nextPage = doc.querySelector(selector);
 
       if (!currentPage || !nextPage) {
-        window.location.href = url;
-        return;
+        throw new Error('Content container not found');
       }
 
-      currentPage.innerHTML = nextPage.innerHTML;
+      var newPage = document.importNode(nextPage, true);
+
+      currentPage.replaceWith(newPage);
 
       document.title = doc.title;
 
@@ -651,12 +653,12 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       document.querySelectorAll(
-        '.masthead__menu .visible-links a'
+        '#site-nav .visible-links a'
       ).forEach(function (link) {
 
         var active =
-          new URL(link.href).pathname ===
-          window.location.pathname;
+          new URL(link.href).pathname.replace(/\/$/, '') ===
+          window.location.pathname.replace(/\/$/, '');
 
         link.classList.toggle('active', active);
 
@@ -672,11 +674,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
       if (window.MathJax && MathJax.Hub) {
         MathJax.Hub.Queue([
-          'Typeset', MathJax.Hub, currentPage
+          'Typeset', MathJax.Hub, newPage
         ]);
       }
 
     } catch (error) {
+      console.warn('Seamless navigation:', error);
       window.location.href = url;
     } finally {
       navigating = false;
@@ -686,7 +689,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('click', function (event) {
 
     var link = event.target.closest(
-      '.masthead__menu .visible-links a'
+      '#site-nav .visible-links a'
     );
 
     if (!link) return;
@@ -694,8 +697,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (
       event.ctrlKey || event.metaKey ||
       event.shiftKey || event.altKey ||
-      event.button !== 0 ||
-      event.defaultPrevented
+      event.button !== 0
     ) return;
 
     var url = new URL(link.href);
@@ -704,13 +706,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (/\.[a-z0-9]+$/i.test(url.pathname)) return;
 
+    if (link.target === '_blank') return;
+
     event.preventDefault();
+    event.stopImmediatePropagation();
 
     if (url.href === window.location.href) return;
 
     loadPage(url.href, true);
 
-  });
+  }, true);
 
   window.addEventListener('popstate', function () {
     loadPage(window.location.href, false);
