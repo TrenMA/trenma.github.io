@@ -489,9 +489,14 @@ html[data-theme="dark"] .page__footer {
 
 }
 
+/* Improve sticky banner rendering on mobile Safari */
 @media screen and (max-width: 767px) {
-  html, body {
-    overscroll-behavior-y: none;
+  .masthead,
+  .sidebar {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
 }
 </style>
