@@ -372,12 +372,9 @@ body {
 }
 
 html:not([data-theme="dark"]) .masthead {
-  background-color: #e6f0fa;
-}
-
-.masthead {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  background-color: rgba(230, 240, 250, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 /* Keep research buttons together */
@@ -412,7 +409,7 @@ html:not([data-theme="dark"]) .masthead {
     position: sticky !important;
     top: 50px;
     z-index: 999;
-    background-color: #e6f0fa;
+    background-color: rgba(230, 240, 250, 0.85);
     padding: 6px 16px 4px;
     margin-top: 0 !important;
     margin-bottom: 18px;
@@ -422,6 +419,10 @@ html:not([data-theme="dark"]) .masthead {
     box-sizing: border-box;
   }
 
+  html:not([data-theme="dark"]) .sidebar {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  }
   .author__avatar {
   width: 40px !important;
   }
