@@ -610,5 +610,113 @@ html[data-theme="dark"] .page__footer {
 })();
 </script>
 
+<!-- Seamless page navigation -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var navigating = false;
+
+  async function loadPage(url, pushHistory) {
+
+    if (navigating) return;
+    navigating = true;
+
+    try {
+      var response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error('Page loading failed');
+      }
+
+      var html = await response.text();
+
+      var doc = new DOMParser().parseFromString(
+        html, 'text/html'
+      );
+
+      var currentPage = document.querySelector('.page');
+      var nextPage = doc.querySelector('.page');
+
+      if (!currentPage || !nextPage) {
+        window.location.href = url;
+        return;
+      }
+
+      currentPage.innerHTML = nextPage.innerHTML;
+
+      document.title = doc.title;
+
+      if (pushHistory) {
+        history.pushState(null, '', url);
+      }
+
+      document.querySelectorAll(
+        '.masthead__menu .visible-links a'
+      ).forEach(function (link) {
+
+        var active =
+          new URL(link.href).pathname ===
+          window.location.pathname;
+
+        link.classList.toggle('active', active);
+
+        if (active) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+
+      });
+
+      window.scrollTo(0, 0);
+
+      if (window.MathJax && MathJax.Hub) {
+        MathJax.Hub.Queue([
+          'Typeset', MathJax.Hub, currentPage
+        ]);
+      }
+
+    } catch (error) {
+      window.location.href = url;
+    } finally {
+      navigating = false;
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+
+    var link = event.target.closest(
+      '.masthead__menu .visible-links a'
+    );
+
+    if (!link) return;
+
+    if (
+      event.ctrlKey || event.metaKey ||
+      event.shiftKey || event.altKey ||
+      event.button !== 0 ||
+      event.defaultPrevented
+    ) return;
+
+    var url = new URL(link.href);
+
+    if (url.origin !== window.location.origin) return;
+
+    if (/\.[a-z0-9]+$/i.test(url.pathname)) return;
+
+    event.preventDefault();
+
+    if (url.href === window.location.href) return;
+
+    loadPage(url.href, true);
+
+  });
+
+  window.addEventListener('popstate', function () {
+    loadPage(window.location.href, false);
+  });
+
+});
+</script>
 <!-- End light and dark mode -->
 <!-- end custom head snippets -->
