@@ -579,13 +579,10 @@ html[data-theme="dark"] .page__footer {
     var headerHeight = header ? header.offsetHeight : 0;
     
     var profileShift = Math.min(
-    excess, profileHeight + headerHeight
+      excess, profileHeight + headerHeight
     );
     
-    var headerShift = Math.min(
-      Math.max(0, excess - profileHeight),
-      headerHeight
-    );
+    var headerShift = profileShift;
     
     root.style.setProperty(
       '--profile-shift', -profileShift + 'px'
