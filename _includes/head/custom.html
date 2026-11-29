@@ -491,22 +491,28 @@ html[data-theme="dark"] .page__footer {
 
 /* Mobile: preserve native bounce; hide sticky bars in sequence. */
 /* Mobile: progressive movement during overscroll */
-  @media screen and (max-width: 767px) {
-  
-    html {
-      overscroll-behavior-y: auto;
-    }
-  
-    .sidebar {
-      transform: translateY(var(--profile-shift, 0px));
-      transition: none !important;
-    }
-  
-    .masthead {
-      transform: translateY(var(--header-shift, 0px));
-      transition: none !important;
-    }
-  
+@media screen and (max-width: 767px) {
+
+  html {
+    overscroll-behavior-y: auto;
+  }
+
+  .sidebar {
+    transform: translateY(var(--profile-shift, 0px));
+    transition: none !important;
+  }
+
+  .masthead {
+    transform: translateY(var(--header-shift, 0px));
+    transition: none !important;
+  }
+
+  html.mobile-overscrolling .sidebar,
+  html.mobile-overscrolling .masthead {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
 }
 
 </style>
@@ -565,13 +571,16 @@ html[data-theme="dark"] .page__footer {
     frame = 0;
     var maxScroll = Math.max(0, root.scrollHeight - root.clientHeight);
     var excess = mobile.matches ? Math.max(0, window.scrollY - maxScroll) : 0;
+    root.classList.toggle('mobile-overscrolling', excess > 0);
     var profile = document.querySelector('.sidebar');
     var header = document.querySelector('.masthead');
     
     var profileHeight = profile ? profile.offsetHeight : 0;
     var headerHeight = header ? header.offsetHeight : 0;
     
-    var profileShift = Math.min(excess, profileHeight);
+    var profileShift = Math.min(
+    excess, profileHeight + headerHeight
+    );
     
     var headerShift = Math.min(
       Math.max(0, excess - profileHeight),
