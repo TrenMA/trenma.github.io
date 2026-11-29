@@ -617,12 +617,58 @@ document.addEventListener('DOMContentLoaded', function () {
   var navigating = false;
   var selector = '#main > .page, #main > .archive';
 
+  async function renderCV(container) {
+
+    try {
+
+      var pdfjsLib = await import(
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs'
+      );
+
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+
+      var pdf = await pdfjsLib.getDocument('/papers/CV.pdf').promise;
+
+      container.innerHTML = '';
+
+      for (var i = 1; i <= pdf.numPages; i++) {
+
+        if (!container.isConnected) return;
+
+        var page = await pdf.getPage(i);
+        var viewport = page.getViewport({ scale: 2 });
+
+        var canvas = document.createElement('canvas');
+        var context = canvas.getContext('2d');
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        container.appendChild(canvas);
+
+        await page.render({
+          canvasContext: context,
+          viewport: viewport
+        }).promise;
+
+      }
+
+    } catch (error) {
+      console.warn('CV rendering:', error);
+
+      container.innerHTML =
+        '<a href="/papers/CV.pdf">Open CV (PDF)</a>';
+    }
+  }
+
   async function loadPage(url, pushHistory) {
 
     if (navigating) return;
     navigating = true;
 
     try {
+
       var response = await fetch(url);
 
       if (!response.ok) {
@@ -643,23 +689,13 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       var newPage = document.importNode(nextPage, true);
-      
+
+      newPage.querySelectorAll('script').forEach(function (script) {
+        script.remove();
+      });
+
       currentPage.replaceWith(newPage);
 
-      // Execute scripts embedded in the newly loaded page
-      newPage.querySelectorAll('script').forEach(function (oldScript) {
-      
-        var newScript = document.createElement('script');
-      
-        Array.from(oldScript.attributes).forEach(function (attr) {
-          newScript.setAttribute(attr.name, attr.value);
-        });
-      
-        newScript.textContent = oldScript.textContent;
-      
-        oldScript.replaceWith(newScript);
-      
-      });
       document.title = doc.title;
 
       if (pushHistory) {
@@ -685,6 +721,13 @@ document.addEventListener('DOMContentLoaded', function () {
       });
 
       window.scrollTo(0, 0);
+
+      // Render the CV without refreshing the page
+      var pdfContainer = newPage.querySelector('#pdf-container');
+
+      if (pdfContainer) {
+        renderCV(pdfContainer);
+      }
 
       if (window.MathJax && MathJax.Hub) {
         MathJax.Hub.Queue([
@@ -717,7 +760,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var url = new URL(link.href);
 
     if (url.origin !== window.location.origin) return;
-    
+
     if (/\.[a-z0-9]+$/i.test(url.pathname)) return;
 
     if (link.target === '_blank') return;
