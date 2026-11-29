@@ -77,8 +77,7 @@
 
   html[data-theme="dark"] .masthead,
   html[data-theme="dark"] .greedy-nav,
-  html[data-theme="dark"] .greedy-nav .hidden-links,
-  html[data-theme="dark"] 
+  html[data-theme="dark"] .greedy-nav .hidden-links {
     background-color: #181a1b;
     color: #d8d8d8;
   }
@@ -406,8 +405,8 @@ html:not([data-theme="dark"]) .masthead {
   }
 
   .sidebar {
-    position: relative !important;
-    top: 0;
+    position: sticky !important;
+    top: 50px;
     z-index: 999;
     background-color: rgba(230, 240, 250, 0.85);
     padding: 6px 16px 4px;
@@ -489,6 +488,19 @@ html[data-theme="dark"] .page__footer {
 
 }
 
+
+/* Mobile: preserve native bounce; hide sticky bars in sequence. */
+@media screen and (max-width: 767px) {
+  html { overscroll-behavior-y: auto; }
+  html.hide-mobile-profile .sidebar,
+  html.hide-mobile-header .masthead {
+    visibility: hidden !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    pointer-events: none !important;
+  }
+}
+
 </style>
 
 <script>
@@ -533,6 +545,32 @@ html[data-theme="dark"] .page__footer {
       updateIcon();
     });
   });
+</script>
+
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var mobile = window.matchMedia('(max-width: 767px)');
+  var frame = 0;
+  function update() {
+    frame = 0;
+    var maxScroll = Math.max(0, root.scrollHeight - root.clientHeight);
+    var excess = mobile.matches ? Math.max(0, window.scrollY - maxScroll) : 0;
+    root.classList.toggle('hide-mobile-profile', excess > 2);
+    root.classList.toggle('hide-mobile-header', excess > 45);
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  window.addEventListener('pageshow', schedule);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', schedule, { passive: true });
+  }
+  update();
+})();
 </script>
 
 <!-- End light and dark mode -->
