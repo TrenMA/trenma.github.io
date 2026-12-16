@@ -36,9 +36,9 @@ I work in financial economics, particularly on investment performance evaluation
 
 **Recent and Upcoming Events**
 
-* 18th Annual Hedge Fund Research Conference, Paris, France (Discussant, scheduled for Jan 2027)
-* European Winter Meeting of the Econometric Society, Warsaw, Poland (Dec 2026)
-* Invited Research Seminar at Durham University, UK (Oct 2026)
+* 18th Annual Hedge Fund Research Conference, Paris (Discussant, scheduled - Jan 2027)
+* European Winter Meeting of the Econometric Society, Warsaw (Dec 2026)
+* Invited Research Seminar at Durham University (Oct 2026)
 
 **Contact**
 
